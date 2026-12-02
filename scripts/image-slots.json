@@ -476,6 +476,62 @@
     "caption": ""
   },
   {
+    "slot": "proof-of-payment/cover.png",
+    "project": "proof of payment",
+    "slug": "proof-of-payment",
+    "kind": "cover",
+    "caption": ""
+  },
+  {
+    "slot": "proof-of-payment/story-01.jpg",
+    "project": "proof of payment",
+    "slug": "proof-of-payment",
+    "kind": "story",
+    "caption": ""
+  },
+  {
+    "slot": "proof-of-payment/story-02.jpg",
+    "project": "proof of payment",
+    "slug": "proof-of-payment",
+    "kind": "story",
+    "caption": ""
+  },
+  {
+    "slot": "proof-of-payment/story-03.jpg",
+    "project": "proof of payment",
+    "slug": "proof-of-payment",
+    "kind": "story",
+    "caption": ""
+  },
+  {
+    "slot": "proof-of-payment/story-04.jpg",
+    "project": "proof of payment",
+    "slug": "proof-of-payment",
+    "kind": "story",
+    "caption": ""
+  },
+  {
+    "slot": "proof-of-payment/gallery-01.jpg",
+    "project": "proof of payment",
+    "slug": "proof-of-payment",
+    "kind": "gallery",
+    "caption": "The countdown to the busiest moment on the platform."
+  },
+  {
+    "slot": "proof-of-payment/gallery-02.jpg",
+    "project": "proof of payment",
+    "slug": "proof-of-payment",
+    "kind": "gallery",
+    "caption": "The report on mobile. What shoppers bought, category by category."
+  },
+  {
+    "slot": "proof-of-payment/gallery-03.jpg",
+    "project": "proof of payment",
+    "slug": "proof-of-payment",
+    "kind": "gallery",
+    "caption": "Explore mode on mobile."
+  },
+  {
     "slot": "site/portrait.jpg",
     "project": "site",
     "slug": "site",
