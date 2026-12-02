@@ -36,8 +36,10 @@ const paragraphs = intro.split(/\n\s*\n/);
 <Base title={`bas + ${company.toLowerCase()}`} description={`bas brouwers for ${company}, ${role}`} accent={accent} favicon={favicon} noindex bare>
   <section class="wrap head">
     <h1 class="title" aria-label={`Bas + ${company}`}>
-      <span class="w" style="--d:0"><span>Bas</span></span>
-      <span class="w plus" style="--d:1"><span>+</span></span>
+      <span class="lock">
+        <span class="w" style="--d:0"><span>Bas</span></span>
+        <span class="w plus" style="--d:1"><span>+</span></span>
+      </span>
       <span class="w co" style="--d:2"><span>{company}</span></span>
     </h1>
     <div class="grid8 sub">
@@ -98,6 +100,13 @@ const paragraphs = intro.split(/\n\s*\n/);
     letter-spacing: -0.05em;
     line-height: 0.95;
     margin-left: -0.04em;
+  }
+  /* "Bas +" never splits over two lines, only the company name may wrap */
+  .lock {
+    display: inline-flex;
+    align-items: baseline;
+    column-gap: 0.22em;
+    white-space: nowrap;
   }
   .w {
     display: inline-block;

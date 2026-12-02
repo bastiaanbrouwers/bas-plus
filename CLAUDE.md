@@ -28,6 +28,8 @@ One markdown file per project. This is the single source of truth.
 - Frontmatter: company, role, roleUrl, accent (their brand colour, replaces the green on that page), favicon (optional, an .svg in `public/favicons/` with `-32.png` and `-180.png` beside it, used on that page and the projects it opens, never on the rest of the site), intro (one paragraph), projects (3 to 5, each a slug plus a one-line why).
 - Built by `src/pages/[company].astro`. Noindex, never linked. No menu and no footer links. Project cards open `/work/<slug>/?via=<company>`, which hides the menu there too, shows a back link and keeps the company colour. Contact buttons become an email link. The build fails on a reserved slug, an unknown project or a private project.
 - Live: ramp (Principal Brand Designer). Leads with receipt-rush, a game that opens in a new window.
+- The title keeps "Bas +" together on one line. Only the company name may wrap.
+- Pages are only for the biggest roles. Bas requests one on the Job radar (artifact 2WNcGe1V1fJ6nWK17XLqXj, "cv + portfolio page" on a role, roles from 7.5 are marked "worth a page"). The tailored CV that goes with it lives in the private repo bas-cv and links to the page.
 - receipt-rush/cover.jpg: the Figma frame holds a 480px preview copy. `scripts/figma-sync-state.json` pins its hash so the sync keeps the full-size file in the repo. Pasting a new image into that frame replaces it as usual.
 
 ## Design system (from Framer)
