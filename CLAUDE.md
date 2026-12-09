@@ -11,6 +11,24 @@ bas.plus is the primary domain for portfolio, projects and freelance work.
 - Cloudflare builds on every push to `main`. Build command `npx astro build`, deploy command `npx wrangler deploy`.
 - No CMS, no database.
 
+## Domain and access
+
+- bas.plus is registered at Hover. Nameservers point to Cloudflare, so all DNS lives in Cloudflare. Email (MX) still goes through Hover, so leave the MX and mail TXT records alone.
+- The Worker `bas-plus` serves bas.plus. www.bas.plus is a proxied placeholder record (A 192.0.2.1) with a redirect rule to https://bas.plus.
+- To work on this site from another chat: use a chat that can run code and git, with GitHub connected. Attach `bastiaanbrouwers/bas-plus` with push access, read this file, commit to `main`. Cloudflare deploys in one to two minutes.
+
+## Subdomains for small projects
+
+Small projects live on `<name>.bas.plus`, never inside this repo, so they can't break the main site.
+
+- Repo: `bastiaanbrouwers/bas-plus-labs`. One folder per subdomain: `<name>/`, each with its own `wrangler.jsonc` (worker name `labs-<name>`, `assets.directory` pointing at the built or static files).
+- A chat can create and update a folder and push. Bas does the one-off Cloudflare step per new subdomain:
+  1. Workers & Pages, Create, Import a repository, pick `bas-plus-labs`.
+  2. Root directory `<name>`, deploy command `npx wrangler deploy`, build watch path `<name>/*`.
+  3. In the new Worker: Settings, Domains & Routes, add custom domain `<name>.bas.plus`. Cloudflare adds the DNS record itself.
+- Reserved names: www, mail and anything Hover email uses. Check the DNS list in Cloudflare before picking a name.
+- Never change the `bas-plus` Worker, its domain or the root DNS records from a subdomain task.
+
 ## Content model
 
 One markdown file per project. This is the single source of truth.
@@ -46,7 +64,7 @@ Figma is where images are managed. The repo holds the published copies.
 - Figma file "Portfolio" (key `Q98U6mNyvhUMQIfi2vRMdx`), page "site images". One section per project.
 - Every image is a frame named by its slot, like `brand-refresh/gallery-03.png`. The slot is the address: the file lives at `public/images/<slot>` and content refers to `/images/<slot>`.
 - `scripts/image-slots.json` lists every slot the site uses. Regenerate it with `npm run images:slots` after adding or removing images in content.
-- `.github/workflows/figma-sync.yml` runs hourly and on demand. It runs `scripts/sync-figma.mjs`: reads each frame's original image fill, checks it, writes changed files to `public/images`, commits and pushes. It needs the `FIGMA_TOKEN` repository secret. It fails without publishing when a slot is missing, a frame has no image, names clash or a GIF slot gets a still image.
+- `.github/workflows/figma-sync.yml` runs hourly and on demand. It runs `scripts/sync-figma.mjs`: reads each frame's original image fill, checks it, writes changed files to `public/images`, commits and pushes. It needs the `FIGMA_TOKEN` repository secret. As of 9 December 2026 that secret is missing, so runs pass but sync nothing (check the run's warnings). It fails without publishing when a slot is missing, a frame has no image, names clash or a GIF slot gets a still image.
 - To add an image: add the slot path to the project's content, run `npm run images:slots`, then duplicate a frame in Figma and give it the new slot name.
 - `scripts/optimise-images.mjs` runs before every build and writes WebP variants (800, 1600, 2400 px, GIFs as animated WebP) to `public/images/_w`. Templates use `img()` from `src/lib/img.ts`. Markdown images go through `src/lib/rehype-images.mjs`. Both are generated, not committed.
 - `scripts/framer-to-figma.mjs` and its workflow were the one-off import from Framer. They run again only if `.github/image-jobs.json` is committed.
