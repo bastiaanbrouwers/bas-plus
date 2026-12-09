@@ -23,7 +23,7 @@ const {
   noindex = false,
   accent,
   bare = false,
-  favicon,
+  favicon = '/favicon.svg',
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -69,6 +69,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           // Keep the tailored page's favicon on the projects it opens.
           var icon = sessionStorage.getItem('via-favicon-' + via);
           if (icon && /^\/favicons\/[a-z0-9-]+\.svg$/.test(icon)) {
+            document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(function (x) { x.remove(); });
             var l = document.createElement('link');
             l.rel = 'icon';
             l.type = 'image/svg+xml';

@@ -3,6 +3,9 @@
 // Every frame in the Figma file named like "brand-refresh/cover.png" is a site image.
 // For each frame it takes the ORIGINAL image in its image fill (not a render), and if
 // that image changed since the last sync it writes it to public/images/<slot>.
+// A frame with visible layers on top of its image (text, a logo) is published as a
+// render of the whole frame instead, at the original image's width. It updates when
+// the image or any of those layers change.
 //
 // Checks
 //   errors (the run fails, nothing is committed):
@@ -19,6 +22,7 @@
 // Env: FIGMA_TOKEN (required), FIGMA_FILE_KEY, DRY_RUN=1 to only report.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, appendFileSync } from 'node:fs';
 import { dirname, extname, join } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const root = new URL('..', import.meta.url).pathname;
 const FILE_KEY = process.env.FIGMA_FILE_KEY || 'Q98U6mNyvhUMQIfi2vRMdx';
@@ -45,6 +49,10 @@ async function api(path) {
   if (!res.ok) throw new Error(`Figma API ${path} → ${res.status} ${await res.text()}`);
   return res.json();
 }
+
+const layered = (f) => (f.children || []).some((c) => c.visible !== false);
+const signature = (f, fill) =>
+  layered(f) ? 'render:' + createHash('sha1').update(JSON.stringify(f)).digest('hex') : fill.imageRef;
 
 function findSlots(node, out = []) {
   if (node.name && SLOT_RE.test(node.name) && node.type !== 'TEXT') out.push(node);
@@ -86,7 +94,8 @@ async function main() {
       continue;
     }
     const out = join(root, 'public/images', slot);
-    if (state[slot] === fill.imageRef && existsSync(out)) continue;
+    const sig = signature(f, fill);
+    if (state[slot] === sig && existsSync(out)) continue;
     const url = urls[fill.imageRef];
     if (!url) {
       errors.push(`${slot}: Figma returned no download link for its image.`);
@@ -94,6 +103,25 @@ async function main() {
     }
     let buf = Buffer.from(await (await fetch(url)).arrayBuffer());
     const want = extKind(slot);
+    if (layered(f)) {
+      if (want === 'gif') {
+        errors.push(`${slot} has layers on top of a GIF. Figma can't render GIFs, so flatten it first.`);
+        continue;
+      }
+      // Render the whole frame at the width of the image inside it.
+      const frameW = f.absoluteBoundingBox?.width || 480;
+      let srcW = 1200;
+      if (sharp) srcW = (await sharp(buf).metadata()).width || srcW;
+      const scale = Math.max(1, Math.min(4, Math.round((srcW / frameW) * 100) / 100));
+      const fmt = want === 'jpg' ? 'jpg' : 'png';
+      const r = await api(`/images/${FILE_KEY}?ids=${encodeURIComponent(f.id)}&format=${fmt}&scale=${scale}`);
+      const rurl = r.images?.[f.id];
+      if (!rurl) {
+        errors.push(`${slot}: Figma could not render the frame.`);
+        continue;
+      }
+      buf = Buffer.from(await (await fetch(rurl)).arrayBuffer());
+    }
     const got = kind(buf);
     if (got !== want) {
       if (want === 'gif' || got === 'gif' || !sharp) {
@@ -116,7 +144,7 @@ async function main() {
       }
     }
     if (buf.length > 2.5 * 1024 * 1024) warnings.push(`${slot} is ${(buf.length / 1048576).toFixed(1)} MB. Consider a lighter export.`);
-    changed.push({ slot, buf, ref: fill.imageRef });
+    changed.push({ slot, buf, ref: sig });
   }
 
   const ok = errors.length === 0;
@@ -130,7 +158,7 @@ async function main() {
     // Record refs for unchanged slots too, so the first run establishes the baseline.
     for (const [slot, f] of byName) {
       const fill = (f.fills || []).filter((p) => p.type === 'IMAGE' && p.visible !== false).pop();
-      if (fill?.imageRef && existsSync(join(root, 'public/images', slot))) state[slot] = fill.imageRef;
+      if (fill?.imageRef && existsSync(join(root, 'public/images', slot)) && !changed.some((c) => c.slot === slot)) state[slot] ??= signature(f, fill);
     }
     writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + '\n');
   }

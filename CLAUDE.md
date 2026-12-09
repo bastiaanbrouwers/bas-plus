@@ -48,6 +48,12 @@ One markdown file per project. This is the single source of truth.
 - Live: ramp (Principal Brand Designer). Leads with receipt-rush, a game that opens in a new window.
 - receipt-rush/cover.jpg: the Figma frame holds a 480px preview copy. `scripts/figma-sync-state.json` pins its hash so the sync keeps the full-size file in the repo. Pasting a new image into that frame replaces it as usual.
 
+## Favicon
+
+- Black rounded square with a white Manrope ExtraBold B. Drawn in Figma, section "site · favicon" on the "site images" page. Not part of the image sync.
+- Files in `public/`: `favicon.svg` (exported from Figma), `favicon-32.png`, `favicon-180.png` (square, iOS rounds it), `favicon.ico`. To change it, edit the Figma frame, export it as SVG and regenerate the PNGs and ICO from it.
+- Tailored pages can override it with their own favicon.
+
 ## Design system (from Framer)
 
 - Black background, white text, white at 50% for body copy, green `#00ff77` accent.
@@ -66,6 +72,7 @@ Figma is where images are managed. The repo holds the published copies.
 - `scripts/image-slots.json` lists every slot the site uses. Regenerate it with `npm run images:slots` after adding or removing images in content.
 - `.github/workflows/figma-sync.yml` runs hourly and on demand. It runs `scripts/sync-figma.mjs`: reads each frame's original image fill, checks it, writes changed files to `public/images`, commits and pushes. It needs the `FIGMA_TOKEN` repository secret. As of 9 December 2026 that secret is missing, so runs pass but sync nothing (check the run's warnings). It fails without publishing when a slot is missing, a frame has no image, names clash or a GIF slot gets a still image.
 - To add an image: add the slot path to the project's content, run `npm run images:slots`, then duplicate a frame in Figma and give it the new slot name.
+- A frame with visible layers on top of its image (like the name on `site/og.jpg`) is published as a render of the whole frame, at the width of the image inside it.
 - `scripts/optimise-images.mjs` runs before every build and writes WebP variants (800, 1600, 2400 px, GIFs as animated WebP) to `public/images/_w`. Templates use `img()` from `src/lib/img.ts`. Markdown images go through `src/lib/rehype-images.mjs`. Both are generated, not committed.
 - `scripts/framer-to-figma.mjs` and its workflow were the one-off import from Framer. They run again only if `.github/image-jobs.json` is committed.
 
