@@ -15,7 +15,7 @@ problem: |-
 
   From a brand perspective we want to build for our merchants, and we're an evidence-led brand. The two years prior, we had waited until the Tuesday after to share the total weekend's numbers. This time the brief was to win share of voice without becoming another hype machine, but mostly to give enterprise retailers data and insights to take away.
 solution: |-
-  Every fintech platform says the same things: fastest, most reliable, built for scale. We're the only one that has built their entire platform in-house, that processes online, agentic and in-person payments on one platform. Therefore, we can back it up with our own data. And what's more recognisable in transaction data than a receipt. It's the smallest proof that a transaction happened, so we made it the core of our concept.
+  Every fintech platform says the same things: fastest, most reliable, built for scale. We're the only one that has built their entire platform in-house, that processes online, agentic and in-person payments on one platform. Therefore, we can back it up with our own data. And what's more recognisable in transaction data than a receipt… it's the smallest proof that a transaction happened, so we made it the core of our concept.
 
   There's the live website, that went live on Thursday 26 November and ran through Cyber Monday. A universe of receipts you can browse, each one showing shopping data of a specific shopping street, a city, or a category on our platform, printed with live, real-time Adyen data. After the BFCM weekend wrapped up, we created a report highlighting all the biggest data points.
 
