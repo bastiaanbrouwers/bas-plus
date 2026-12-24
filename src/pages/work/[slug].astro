@@ -16,6 +16,12 @@ const { Content } = await render(entry);
 const d = entry.data;
 const videos = d.videos.map(youtubeEmbed).filter(Boolean) as string[];
 const others = (await publicProjects()).filter((p) => p.id !== entry.id);
+
+// Escape text, then turn [label](https://…) into links. Used for the result block.
+function linkify(t: string) {
+  const esc = t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return esc.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+}
 ---
 
 <Base title={`${d.title} - bas brouwers`} description={d.tagline} image={d.cover} noindex={d.visibility !== 'public'}>
@@ -42,7 +48,7 @@ const others = (await publicProjects()).filter((p) => p.id !== entry.id);
     </figure>
 
     {
-      (d.problem || d.solution) && (
+      (d.problem || d.solution || d.result) && (
         <section class="wrap section grid8 ps reveal">
           {d.problem && (
             <div class="ps-item problem">
@@ -54,6 +60,12 @@ const others = (await publicProjects()).filter((p) => p.id !== entry.id);
             <div class="ps-item solution">
               <p class="label small">solution</p>
               <p class="body text">{d.solution}</p>
+            </div>
+          )}
+          {d.result && (
+            <div class="ps-item result">
+              <p class="label small">result</p>
+              <p class="body text" set:html={linkify(d.result)} />
             </div>
           )}
           <span class="marker" style="top:0" />
@@ -177,6 +189,15 @@ const others = (await publicProjects()).filter((p) => p.id !== entry.id);
   }
   .solution {
     grid-column: 5 / span 3;
+  }
+  .result {
+    grid-column: 1 / span 5;
+    margin-top: 72px;
+  }
+  .result :global(a) {
+    color: var(--white);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .text {
     white-space: pre-line;

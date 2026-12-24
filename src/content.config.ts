@@ -23,6 +23,8 @@ const projects = defineCollection({
     cover: z.string(),
     problem: z.string().optional(),
     solution: z.string().optional(),
+    // Shown after problem and solution. Plain text, [links](url) allowed.
+    result: z.string().optional(),
     videos: z.array(z.string()).default([]),
     gallery: z.array(image).default([]),
     // Order on the overview, lower comes first

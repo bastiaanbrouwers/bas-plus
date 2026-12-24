@@ -33,7 +33,7 @@ Small projects live on `<name>.bas.plus`, never inside this repo, so they can't 
 
 One markdown file per project. This is the single source of truth.
 
-- Frontmatter: title, year, discipline, tagline, role, client, cardBg, cardFg, cover, problem, solution, videos, gallery (src + alt), order, homeOrder, visibility, tags, href.
+- Frontmatter: title, year, discipline, tagline, role, client, cardBg, cardFg, cover, problem, solution, result (shown below problem and solution, plain text with [links](url)), videos, gallery (src + alt), order, homeOrder, visibility, tags, href.
 - `href`: optional outside link, like a playable prototype. Cards open it in a new window instead of `/work/<slug>/`, and the project page shows a "play it" button.
 - Body: the story, in markdown.
 - `visibility`: `public` shows on /projects. `unlisted` only appears on tailored pages. `private` is for NDA work, password only.

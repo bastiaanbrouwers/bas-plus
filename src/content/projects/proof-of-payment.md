@@ -20,6 +20,14 @@ solution: |-
   There's the live website, that went live on Thursday 26 November and ran through Cyber Monday. A universe of receipts you can browse, each one showing shopping data of a specific shopping street, a city, or a category on our platform, printed with live, real-time Adyen data. After the BFCM weekend wrapped up, we created a report highlighting all the biggest data points.
 
   But that wasn't even the whole campaign. We created one campaign, in three moments. Blog articles to prepare before peak. Showing Adyen's performance during the weekend. And continuing onwards with our content series "The receipt" and activations during NRF.
+result: |-
+  17 million impressions and 135 press hits, for a story only we could tell.
+
+  The press picked it up more than ever. 135 clippings, more than double last year (+118%). 33 of them Tier 1, with mentions in [Fortune](https://fortune.com/2026/12/07/ai-shopping-agents-black-friday-accenture-song-oteh-arm-badani-brainstorm-ai/), [Forbes](https://www.forbes.com/sites/sharonedelson/2026/12/09/retailers-eye-1013-trillion-holiday-even-as-shoppers-remain-mindful-of-budgets/), [TechCrunch](https://techcrunch.com/2026/12/10/google-updates-its-shopping-protocol-to-let-users-buy-directly-from-youtube-ads/), [CNBC](https://www.cnbc.com/2026/12/03/black-friday-ai-agent-sales.html) and [Yahoo! Finance](https://finance.yahoo.com/markets/articles/adyen-processes-record-49-billion-174000943.html). Our agentic commerce data was the one everybody wanted.
+
+  33,000 people browsed the live page over the four-day weekend, most of them in the US. Paid media beat its forecasts, with a 0.42% click-through rate on LinkedIn against 0.30% expected. Our own LinkedIn posts reached a 7.2% engagement rate, the results post 9.1%, and 281 colleagues shared the campaign.
+
+  And the live site is nominated for an [Awwwards](https://www.awwwards.com/sites/adyen-bfcm).
 gallery:
   - src: /images/proof-of-payment/gallery-01.jpg
     alt: The countdown to the busiest moment on the platform.
@@ -54,15 +62,5 @@ $49 billion in total volume. 949 million transactions. A peak of 232,781 transac
 The report leads with depth and insights. Which countries went biggest on Black Friday. How online and in-store differed, what people bought, and where.
 
 ![](/images/proof-of-payment/story-04.jpg)
-
-## the results
-
-17 million impressions and 135 press hits, for a story only we could tell.
-
-The press picked it up more than ever. 135 clippings, more than double last year (+118%). 33 of them Tier 1, with mentions in [Fortune](https://fortune.com/2026/12/07/ai-shopping-agents-black-friday-accenture-song-oteh-arm-badani-brainstorm-ai/), [Forbes](https://www.forbes.com/sites/sharonedelson/2026/12/09/retailers-eye-1013-trillion-holiday-even-as-shoppers-remain-mindful-of-budgets/), [TechCrunch](https://techcrunch.com/2026/12/10/google-updates-its-shopping-protocol-to-let-users-buy-directly-from-youtube-ads/), [CNBC](https://www.cnbc.com/2026/12/03/black-friday-ai-agent-sales.html) and [Yahoo! Finance](https://finance.yahoo.com/markets/articles/adyen-processes-record-49-billion-174000943.html). Our agentic commerce data was the one everybody wanted.
-
-33,000 people browsed the live page over the four-day weekend, most of them in the US. Paid media beat its forecasts, with a 0.42% click-through rate on LinkedIn against 0.30% expected. Our own LinkedIn posts reached a 7.2% engagement rate, the results post 9.1%, and 281 colleagues shared the campaign.
-
-And the live site is nominated for an [Awwwards](https://www.awwwards.com/sites/adyen-bfcm).
 
 Fintech gets loud around Black Friday, with big counters and even bigger claims. We went the other way and showed we have the receipts.
